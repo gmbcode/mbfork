@@ -2,9 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../auth/presentation/components/my_textfield.dart';
 import '../../../auth/presentation/cubits/auth_cubit.dart';
-import '../../../subscriptions/presentation/cubits/subscription_cubit.dart';
-import '../../../subscriptions/presentation/cubits/subscription_states.dart';
-import '../../../subscriptions/presentation/pages/offerings_page.dart';
 import '../../domain/entities/comment.dart';
 import '../../domain/entities/post.dart';
 import '../components/comment_tile.dart';
@@ -60,53 +57,10 @@ class _PostPageState extends State<PostPage> {
     super.dispose();
   }
 
-  // user wants to add new comment (check pro status, only pro can make a comment)
+  // user wants to add new comment
   void handleAddComment() {
-    // get current subscription state from cubit
-    final subscriptionState = context.read<SubscriptionCubit>().state;
-
-    if (subscriptionState is SubscriptionLoaded && subscriptionState.isPro) {
-      // user is pro: proceed to add comment
-      _showAddCommentBox();
-    } else {
-      // user is not pro: prompt the subscription dialog
-      showSubscriptionDialog();
-    }
-  }
-
-  // prompt user to subscribe
-  void showSubscriptionDialog() {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text(
-          "Pro Subscription",
-          style: TextStyle(fontWeight: FontWeight.bold),
-        ),
-        content: const Text("Only pro users can post & comment."),
-        actions: [
-          // cancel button
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text("Cancel"),
-          ),
-
-          // subscribe button
-          TextButton(
-            onPressed: () {
-              Navigator.pop(context);
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => const OfferingsPage(),
-                ),
-              );
-            },
-            child: const Text("Subscribe"),
-          )
-        ],
-      ),
-    );
+    // Allow any user to add comment (subscription check removed)
+    _showAddCommentBox();
   }
 
   // load comments for current post
