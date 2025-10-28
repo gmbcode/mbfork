@@ -1,44 +1,100 @@
-# 📱 Moonbase
+# 📱 Moonbase (Simplified Fork)
 
-> Complete Flutter social media / reddit type app template with authentication, profiles, and monetization w/ subscriptions.
-
-<img width="1270" height="760" alt="BUILD" src="https://github.com/user-attachments/assets/6b944f45-fc53-4df6-8452-0f5e211e39c9" />
+> Simplified Flutter app template with authentication and Firebase backend. This is a modified version with RevenueCat removed and a blank dashboard.
 
 ## Features
 
 - 🔐 Authentication (Email, Google, Apple Sign-In)
-- 📱 Social platform with posts and comments  
-- 🛡️ Content moderation and user blocking
-- 💰 Subscription monetization with RevenueCat
+- 👤 User profiles
+- ⚙️ Settings (account deletion, blocked users management)
+- 🔥 Firebase backend
 - 🏗️ Clean architecture with BLoC pattern
 
-## Screenshots
-<img width="2000" height="1000" alt="1" src="https://github.com/user-attachments/assets/c3e7c2ad-cd74-44dd-b393-571d5efe6f3c" />
-<img width="2000" height="1000" alt="2" src="https://github.com/user-attachments/assets/89ccdf7d-d28e-4d29-a209-af5b12375b77" />
+## What's Different from Original
+
+This fork has been simplified:
+- ❌ **RevenueCat removed** - No subscription/monetization features
+- ❌ **Posts & Comments removed** - Shows a blank welcome dashboard instead
+- ✅ **Simplified setup** - Just needs your Firebase configuration
 
 ## Quick Start
 
-1. **Clone and install**
-   ```bash
-   git clone https://github.com/mitchkoko/moonbase-template.git
-   cd moonbase-template
-   flutter pub get
-   ```
+### 1. Clone and Install
 
-2. **Setup Firebase**
-   - Create project at [Firebase Console](https://console.firebase.google.com)
-   - Add your app
+```bash
+git clone https://github.com/gmbcode/mbfork.git
+cd mbfork
+flutter pub get
+```
 
-3. **Run**
-   ```bash
-   flutter run
-   ```
+### 2. Setup Firebase
 
-## Full Tutorial
+**You must provide your own `firebase_options.dart` file.**
 
-For complete setup instructions and video tutorials, visit:
+See **[SETUP.md](SETUP.md)** for detailed Firebase setup instructions.
 
-**[buildlaunchmonetize.app](https://buildlaunchmonetize.app)**
+#### Quick Setup with FlutterFire CLI:
+
+```bash
+# Install FlutterFire CLI
+dart pub global activate flutterfire_cli
+
+# Configure Firebase (generates firebase_options.dart automatically)
+flutterfire configure
+```
+
+### 3. Enable Authentication in Firebase Console
+
+1. Go to [Firebase Console](https://console.firebase.google.com)
+2. Select your project
+3. Navigate to **Authentication** > **Sign-in method**
+4. Enable:
+   - Email/Password
+   - Google (optional)
+   - Apple (optional)
+
+### 4. Create Firestore Database
+
+1. In Firebase Console, go to **Firestore Database**
+2. Click **Create database**
+3. Start in **test mode**
+4. Choose a location
+
+### 5. Run the App
+
+```bash
+flutter run
+```
+
+## Project Structure
+
+```
+lib/
+├── main.dart                    # App entry point
+├── firebase_options.dart        # Your Firebase config (you provide this)
+├── components/                  # Reusable UI components
+├── features/
+│   ├── auth/                   # Authentication
+│   ├── home/                   # Home page (blank dashboard)
+│   ├── moderation/             # User blocking
+│   ├── profile/                # User profiles
+│   └── settings/               # App settings
+└── themes/                     # Light/Dark themes
+```
+
+## Documentation
+
+- **[SETUP.md](SETUP.md)** - Detailed setup instructions
+- **[Firebase Documentation](https://firebase.google.com/docs)**
+- **[Flutter Documentation](https://docs.flutter.dev)**
+
+## Features Removed from Original
+
+The following features have been removed to simplify the app:
+- RevenueCat integration
+- Subscription/monetization features
+- Posts and comments functionality
+- Welcome page (Firebase is now required)
 
 ## License
 
@@ -46,4 +102,5 @@ MIT License - see [LICENSE](LICENSE) file
 
 ---
 
-❤️ Created by [Mitch Koko](https://youtube.com/mitchkoko)
+**Original template by** [Mitch Koko](https://youtube.com/mitchkoko)  
+**Modified fork by** gmbcode
